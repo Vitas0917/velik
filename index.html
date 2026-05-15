@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Trail Visuals</title>
+  <link rel="stylesheet" href="images/index.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="hero" id="top">
+    <nav class="nav">
+      <a class="brand" href="#top" aria-label="Animal Trail Visuals">
+        <img src="images/logo.png" alt="">
+        <span>Animal<br>Trail</span>
+      </a>
+      <div class="menu">
+        <a href="#route">Трасса</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#details">Детали</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Mountain bike visuals</p>
+        <h1>Скорость, лес и грязная красота</h1>
+        <p class="lead">Сайт собран из изображений папки images: крупные кадры, текстуры, логотипы и графические слои работают как единая динамичная промо-страница.</p>
+        <a class="button" href="#gallery">Смотреть кадры</a>
+      </div>
+
+      <div class="hero-stack" data-tilt>
+        <img class="stack-img stack-main" src="images/intro.jpg" alt="Райдер на трассе">
+        <img class="stack-img stack-float stack-one" src="images/6310407_0005s_0000_Image.png" alt="Фрагмент трассы">
+        <img class="stack-img stack-float stack-two" src="images/6310407_0004s_0000_Texture.png" alt="Текстура">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ticker" aria-label="Ключевые слова">
+      <div class="ticker-track">
+        <span>Downhill</span>
+        <span>Freeride</span>
+        <span>Enduro</span>
+        <span>Forest line</span>
+        <span>Race day</span>
+        <span>Trail energy</span>
+        <span>Downhill</span>
+        <span>Freeride</span>
+        <span>Enduro</span>
+        <span>Forest line</span>
+        <span>Race day</span>
+        <span>Trail energy</span>
+      </div>
+    </section>
+
+    <section class="section route" id="route">
+      <div class="section-head reveal">
+        <p class="eyebrow">Route mood</p>
+        <h2>Трасса чувствуется в каждом кадре</h2>
+      </div>
+
+      <div class="route-grid">
+        <article class="route-card reveal">
+          <img src="images/bg.jpg" alt="Горная трасса">
+          <div>
+            <span>01</span>
+            <h3>Глубина маршрута</h3>
+            <p>Фоновые снимки дают странице характер гонки: темный лес, рельеф и ощущение движения вниз.</p>
+          </div>
+        </article>
+        <article class="route-card reveal">
+          <img src="images/6310407_0001s_0002s_0001_Image.png" alt="Изображение из макета">
+          <div>
+            <span>02</span>
+            <h3>Главный визуал</h3>
+            <p>Большие изображения используются как живые постеры, а не просто как маленькие превью.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head reveal">
+        <p class="eyebrow">Image collection</p>
+        <h2>Галерея из папки images</h2>
+      </div>
+
+      <div class="filters reveal" aria-label="Фильтры галереи">
+        <button class="filter active" type="button" data-filter="all">Все</button>
+        <button class="filter" type="button" data-filter="photo">Фото</button>
+        <button class="filter" type="button" data-filter="texture">Текстуры</button>
+        <button class="filter" type="button" data-filter="graphic">Графика</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="section details" id="details">
+      <div class="detail-copy reveal">
+        <p class="eyebrow">Design layers</p>
+        <h2>Слои макета стали частью дизайна</h2>
+        <p>Логотипы, линии, текстовые PNG и декоративные элементы добавлены как визуальные акценты. При прокрутке они появляются мягко, а карточки реагируют на движение мыши.</p>
+      </div>
+      <div class="detail-board reveal" data-tilt>
+        <img src="images/6310407_0001s_0000s_0000s_0000_Logo.png" alt="Логотип">
+        <img src="images/6310407_0001s_0000s_0001s_0001_Title.png" alt="Заголовочный слой">
+        <img src="images/6310407_0001s_0002s_0003_Sparkle.png" alt="Декоративный слой">
+        <img src="images/6310407_0001s_0002s_0004_Grid.png" alt="Сетка">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Animal Trail Visuals</span>
+    <a href="#top">Наверх</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" type="button" id="closeLightbox" aria-label="Закрыть">×</button>
+    <img id="lightboxImage" src="" alt="">
+  </div>
+
+  <script>
+    const images = [
+      ["intro.jpg", "photo"],
+      ["bg.jpg", "photo"],
+      ["6310407_0001s_0002s_0001_Image.png", "photo"],
+      ["6310407_0005s_0000_Image.png", "photo"],
+      ["6310407_0003s_0000_Texture.png", "texture"],
+      ["6310407_0004s_0000_Texture.png", "texture"],
+      ["textur.png", "texture"],
+      ["logo.png", "graphic"],
+      ["6310407_0001s_0000s_0000s_0000_Logo.png", "graphic"],
+      ["6310407_0001s_0000s_0000s_0001_Logo.png", "graphic"],
+      ["6310407_0001s_0000s_0001s_0001_Title.png", "graphic"],
+      ["6310407_0001s_0001s_0002_Title.png", "graphic"],
+      ["6310407_0001s_0002s_0003_Sparkle.png", "graphic"],
+      ["6310407_0001s_0002s_0004_Grid.png", "graphic"],
+      ["6310407_0004s_0001s_0000_Layer-3.png", "graphic"],
+      ["6310407_0004s_0001s_0002_Layer-1.png", "graphic"]
+    ];
+
+    const grid = document.querySelector("#galleryGrid");
+    const filters = document.querySelectorAll(".filter");
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImage = document.querySelector("#lightboxImage");
+    const closeLightbox = document.querySelector("#closeLightbox");
+    const progress = document.querySelector("#progress");
+
+    let activeFilter = "all";
+
+    function titleFromFile(file) {
+      return file
+        .replace(/\.[a-z]+$/i, "")
+        .replace(/6310407_|_/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderGallery() {
+      grid.innerHTML = "";
+      images
+        .filter(([, type]) => activeFilter === "all" || type === activeFilter)
+        .forEach(([file, type], index) => {
+          const card = document.createElement("article");
+          card.className = `gallery-card reveal ${index % 5 === 0 ? "wide" : ""}`;
+          card.style.setProperty("--delay", `${Math.min(index * 55, 500)}ms`);
+          card.innerHTML = `
+            <button type="button" aria-label="Открыть ${file}">
+              <img src="images/${file}" alt="${titleFromFile(file)}" loading="lazy">
+              <span>${type}</span>
+            </button>
+            <h3>${titleFromFile(file)}</h3>
+          `;
+          card.querySelector("button").addEventListener("click", () => openLightbox(file));
+          grid.append(card);
+        });
+
+      observeReveals();
+    }
+
+    function openLightbox(file) {
+      lightboxImage.src = `images/${file}`;
+      lightboxImage.alt = titleFromFile(file);
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+      document.body.style.overflow = "";
+    }
+
+    function observeReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+
+      document.querySelectorAll(".reveal:not(.visible)").forEach((item) => observer.observe(item));
+    }
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        filters.forEach((item) => item.classList.remove("active"));
+        filter.classList.add("active");
+        activeFilter = filter.dataset.filter;
+        renderGallery();
+      });
+    });
+
+    document.querySelectorAll("[data-tilt]").forEach((item) => {
+      item.addEventListener("mousemove", (event) => {
+        const rect = item.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        item.style.transform = `rotateX(${y * -8}deg) rotateY(${x * 10}deg)`;
+      });
+
+      item.addEventListener("mouseleave", () => {
+        item.style.transform = "";
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${(window.scrollY / max) * 100}%`;
+    });
+
+    closeLightbox.addEventListener("click", closeModal);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    renderGallery();
+    observeReveals();
